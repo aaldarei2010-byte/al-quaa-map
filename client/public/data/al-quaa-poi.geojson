@@ -1,0 +1,198 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.425173, 23.416309]
+      },
+      "properties": {
+        "name_en": "Al Qua'a Town",
+        "name_ar": "بلدة القوع",
+        "category": "town",
+        "description_en": "The main town area of Al Qua'a in Al Ain Region, Abu Dhabi. A peaceful locality known for its desert landscape and stargazing opportunities.",
+        "description_ar": "منطقة بلدة القوع الرئيسية في منطقة العين، أبوظبي. منطقة هادئة معروفة بمناظرها الصحراوية وفرص مراقبة النجوم.",
+        "links": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.427, 23.418]
+      },
+      "properties": {
+        "name_en": "Al Qua'a Park",
+        "name_ar": "حديقة القوع",
+        "category": "recreation",
+        "description_en": "Family park with playground facilities and picnic areas for gatherings.",
+        "description_ar": "حديقة عائلية مع مرافق ملعب ومناطق للنزهات والتجمعات العائلية.",
+        "links": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.424, 23.415]
+      },
+      "properties": {
+        "name_en": "City Hall / Town Council",
+        "name_ar": "مجلس القوع",
+        "category": "services",
+        "description_en": "Local government office and community center for Al Qua'a residents.",
+        "description_ar": "مكتب الحكومة المحلية ومركز المجتمع لسكان القوع.",
+        "links": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.423, 23.417]
+      },
+      "properties": {
+        "name_en": "Cultural Center",
+        "name_ar": "مركز سعيد بن الساسي الريمي الثقافي لتحفيظ القرآن",
+        "category": "culture",
+        "description_en": "Saeed bin Al-Sasi Al-Raimi Cultural Center for Quran memorization and cultural activities.",
+        "description_ar": "مركز سعيد بن الساسي الريمي الثقافي لتحفيظ القرآن والأنشطة الثقافية.",
+        "links": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.426, 23.419]
+      },
+      "properties": {
+        "name_en": "Al Murasel Grocery",
+        "name_ar": "بقالة المراسل",
+        "category": "services",
+        "description_en": "Local grocery store for daily essentials and supplies.",
+        "description_ar": "بقالة محلية للاحتياجات اليومية والمستلزمات.",
+        "links": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [54.750256, 23.604633]
+      },
+      "properties": {
+        "name_en": "Milky Way Stargazing Spot",
+        "name_ar": "مرصد النجوم - درب التبانة",
+        "category": "stargazing",
+        "description_en": "Popular dark-sky location used by UAE stargazers. Perfect for viewing the Milky Way and celestial observations.",
+        "description_ar": "موقع سماء مظلمة شهير يستخدمه مراقبو النجوم في الإمارات. مثالي لمشاهدة درب التبانة والمراقبة السماوية.",
+        "links": ["https://gulfnews.com/uae/science/stargazers-in-the-uae-can-catch-the-milky-way-all-summer-long-1.500119274"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.428, 23.420]
+      },
+      "properties": {
+        "name_en": "Heritage Market",
+        "name_ar": "سوق التراث",
+        "category": "culture",
+        "description_en": "Traditional heritage market showcasing local crafts and cultural products.",
+        "description_ar": "سوق تراثي تقليدي يعرض الحرف المحلية والمنتجات الثقافية.",
+        "links": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 8,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.430, 23.422]
+      },
+      "properties": {
+        "name_en": "Camel Racing Track",
+        "name_ar": "مضمار سباق الإبل",
+        "category": "activities",
+        "description_en": "Traditional camel racing venue with regular events and shows.",
+        "description_ar": "مضمار سباق الإبل التقليدي مع فعاليات وعروض منتظمة.",
+        "links": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.422, 23.414]
+      },
+      "properties": {
+        "name_en": "Desert Camp",
+        "name_ar": "مخيم صحراوي",
+        "category": "accommodation",
+        "description_en": "Traditional desert camping experience with Bedouin-style tents.",
+        "description_ar": "تجربة تخييم صحراوية تقليدية مع خيام على الطراز البدوي.",
+        "links": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.431, 23.421]
+      },
+      "properties": {
+        "name_en": "Sand Dune Adventures",
+        "name_ar": "مغامرات الكثبان الرملية",
+        "category": "activities",
+        "description_en": "Exciting sand dune activities including dune bashing and desert safari experiences.",
+        "description_ar": "أنشطة مثيرة على الكثبان الرملية بما في ذلك القيادة على الكثبان وتجارب السفاري الصحراوية.",
+        "links": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 11,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.429, 23.423]
+      },
+      "properties": {
+        "name_en": "Racecourse",
+        "name_ar": "ميدان السباق",
+        "category": "activities",
+        "description_en": "Racing venue for various traditional sports and competitions.",
+        "description_ar": "مكان السباق لمختلف الرياضات والمسابقات التقليدية.",
+        "links": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 12,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [55.432, 23.424]
+      },
+      "properties": {
+        "name_en": "Southern Festivals",
+        "name_ar": "مهرجان مصايف الجنوب",
+        "category": "culture",
+        "description_en": "Annual southern festivals celebrating local culture and traditions.",
+        "description_ar": "مهرجانات جنوبية سنوية تحتفي بالثقافة والتقاليد المحلية.",
+        "links": []
+      }
+    }
+  ]
+}
+
