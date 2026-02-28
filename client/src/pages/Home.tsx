@@ -50,9 +50,10 @@ export default function Home() {
     });
   }, []);
 
+  const [selectedPOI, setSelectedPOI] = useState<POI | null>(null);
+
   const handlePOIClick = useCallback((poi: POI) => {
-    // This will be handled by the map's popup
-    console.log("POI clicked:", poi);
+    setSelectedPOI(poi);
   }, []);
 
   if (loading) {
@@ -78,6 +79,7 @@ export default function Home() {
         <MapView
           pois={pois}
           activeFilters={activeFilters}
+          selectedPOI={selectedPOI}
           onMarkerClick={handlePOIClick}
         />
       </main>

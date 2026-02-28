@@ -22,6 +22,7 @@ interface POI {
 interface MapViewProps {
   pois: POI[];
   activeFilters: Set<string>;
+  selectedPOI: POI | null;
   onMarkerClick: (poi: POI) => void;
 }
 
@@ -35,7 +36,7 @@ const categoryColors: Record<string, string> = {
   accommodation: "#14b8a6"
 };
 
-export default function MapView({ pois, activeFilters, onMarkerClick }: MapViewProps) {
+export default function MapView({ pois, activeFilters, selectedPOI, onMarkerClick }: MapViewProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const markers = useRef<Map<number, maplibregl.Marker>>(new Map());
@@ -125,11 +126,29 @@ export default function MapView({ pois, activeFilters, onMarkerClick }: MapViewP
     });
   }, [pois, activeFilters, mapLoaded, language, onMarkerClick]);
 
+  // Fly to selected POI and open its popup
+  useEffect(() => {
+    if (!map.current || !mapLoaded || !selectedPOI) return;
+
+    const marker = markers.current.get(selectedPOI.id);
+    if (!marker) return;
+
+    map.current.flyTo({
+      center: selectedPOI.geometry.coordinates,
+      zoom: Math.max(map.current.getZoom(), 12),
+      duration: 1000,
+    });
+
+    // Close any open popups first, then open the selected one
+    markers.current.forEach(m => m.getPopup()?.remove());
+    marker.togglePopup();
+  }, [selectedPOI, mapLoaded]);
+
   return (
-    <div 
-      ref={mapContainer} 
+    <div
+      ref={mapContainer}
       className="w-full h-full min-h-[60vh]"
-      role="region" 
+      role="region"
       aria-label={language === "ar" ? "خريطة القوع" : "Map of Al Qua'a"}
     />
   );
