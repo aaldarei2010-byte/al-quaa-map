@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>MILK CHASE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+
+    <!-- START SCREEN -->
+    <div id="start-screen" class="overlay">
+      <h1 class="title">MILK CHASE</h1>
+      <p class="subtitle">Run Saeed Run! 🏃‍♂️</p>
+      <button id="start-btn" class="big-btn">START GAME</button>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="timer">⏱️ 30</div>
+      <div id="message"></div>
+      <div id="cooldown-bar">
+        <div id="cooldown-fill"></div>
+      </div>
+    </div>
+
+    <!-- GAME AREA -->
+    <div id="game-area-container">
+      <div id="game-area">
+        <!-- Obstacles are created by JS -->
+        <!-- Characters are created by JS -->
+      </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div id="inventory">
+      <span class="inv-label">Items:</span>
+      <div id="inv-slot-0" class="inv-slot"></div>
+      <div id="inv-slot-1" class="inv-slot"></div>
+      <div id="inv-slot-2" class="inv-slot"></div>
+    </div>
+
+    <!-- MOBILE CONTROLS -->
+    <div id="mobile-controls">
+      <div id="dpad">
+        <button class="dpad-btn" data-dir="up">⬆️</button>
+        <div class="dpad-row">
+          <button class="dpad-btn" data-dir="left">⬅️</button>
+          <button class="dpad-btn" data-dir="down">⬇️</button>
+          <button class="dpad-btn" data-dir="right">➡️</button>
+        </div>
+      </div>
+      <button id="throw-btn" class="big-btn throw">THROW 💥</button>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="gameover-screen" class="overlay hidden">
+      <h1 class="title lose">Abdullah caught Saeed! 😱</h1>
+      <button id="retry-btn-lose" class="big-btn">Play Again</button>
+    </div>
+
+    <!-- WIN SCREEN -->
+    <div id="win-screen" class="overlay hidden">
+      <h1 class="title win">Great job! Saeed escaped! 🎉</h1>
+      <button id="retry-btn-win" class="big-btn">Play Again</button>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
