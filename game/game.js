@@ -6,7 +6,7 @@
 // ===== CONSTANTS =====
 const GAME_W = 800;
 const GAME_H = 500;
-const CHAR_SIZE = 30;
+const CHAR_SIZE = 50;
 const PLAYER_SPEED = 4;
 const ENEMY_SPEED = 3;
 const ROUND_TIME = 30; // seconds
@@ -139,10 +139,10 @@ function initGame() {
     gameArea.appendChild(el);
   });
 
-  // Create player
+  // Create player (Saeed)
   player = {
     x: 50, y: GAME_H / 2 - CHAR_SIZE / 2,
-    el: createCharElement('player', 'S'),
+    el: createCharElement('player', 'saeed.png'),
   };
   const playerLabel = document.createElement('span');
   playerLabel.className = 'char-label';
@@ -150,10 +150,10 @@ function initGame() {
   player.el.appendChild(playerLabel);
   gameArea.appendChild(player.el);
 
-  // Create enemy
+  // Create enemy (Abdullah)
   enemy = {
     x: GAME_W - 80, y: GAME_H / 2 - CHAR_SIZE / 2,
-    el: createCharElement('enemy', 'A'),
+    el: createCharElement('enemy', 'abdullah.png'),
     stunned: false,
     stunTimer: 0,
   };
@@ -196,11 +196,20 @@ function initGame() {
   animFrameId = requestAnimationFrame(gameLoop);
 }
 
-function createCharElement(id, letter) {
+function createCharElement(id, imgSrc) {
   const el = document.createElement('div');
   el.id = id;
   el.className = 'character';
-  el.textContent = letter;
+  const img = document.createElement('img');
+  img.src = imgSrc;
+  img.alt = id;
+  // Fallback if image doesn't load
+  img.onerror = function() {
+    this.style.display = 'none';
+    el.classList.add('fallback');
+    el.dataset.fallback = id === 'player' ? '👦' : '🏃';
+  };
+  el.appendChild(img);
   return el;
 }
 

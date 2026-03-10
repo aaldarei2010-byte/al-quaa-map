@@ -119,25 +119,40 @@ body {
 
 /* ===== CHARACTERS ===== */
 .character {
-  width: 30px;
-  height: 30px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   position: absolute;
   z-index: 10;
+  overflow: hidden;
+  transition: none;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+}
+
+.character img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  display: block;
+}
+
+.character.fallback {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
-  font-weight: bold;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
-  transition: none;
+  font-size: 30px;
+  background: #fff;
+}
+
+.character.fallback::after {
+  content: attr(data-fallback);
 }
 
 #player {
-  background: radial-gradient(circle at 35% 35%, #5dade2, #2471a3);
-  box-shadow: 0 3px 8px rgba(36, 113, 163, 0.5);
-  border: 2px solid #1a5276;
+  border-color: #3498db;
+  box-shadow: 0 3px 10px rgba(52, 152, 219, 0.6);
 }
 
 #player.bouncing {
@@ -145,9 +160,8 @@ body {
 }
 
 #enemy {
-  background: radial-gradient(circle at 35% 35%, #ec7063, #c0392b);
-  box-shadow: 0 3px 8px rgba(192, 57, 43, 0.5);
-  border: 2px solid #922b21;
+  border-color: #e74c3c;
+  box-shadow: 0 3px 10px rgba(231, 76, 60, 0.6);
 }
 
 #enemy.slipping {
@@ -162,14 +176,17 @@ body {
 /* Character labels */
 .char-label {
   position: absolute;
-  top: -18px;
+  top: -20px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: bold;
   white-space: nowrap;
   color: #2c3e50;
   pointer-events: none;
+  background: rgba(255,255,255,0.8);
+  padding: 1px 6px;
+  border-radius: 8px;
 }
 
 /* ===== OBSTACLES ===== */
@@ -343,6 +360,51 @@ body {
   font-size: 32px;
   text-align: center;
   text-shadow: 2px 2px 0 #00b894;
+}
+
+.start-chars {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.start-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.start-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.start-avatar-fallback {
+  font-size: 50px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.vs-text {
+  font-size: 32px;
+  font-weight: bold;
+  color: #e74c3c;
+  text-shadow: 2px 2px 0 #c0392b;
 }
 
 .subtitle {
