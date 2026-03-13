@@ -1,0 +1,134 @@
+{
+  "name": "Qura Recruit - Email Intake",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "name": "Check Every 5 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [250, 300],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": 10,
+        "filters": {
+          "labelIds": ["INBOX"],
+          "q": "has:attachment newer_than:1h"
+        }
+      },
+      "name": "Get Gmail Messages",
+      "type": "n8n-nodes-base.gmail",
+      "position": [450, 300],
+      "typeVersion": 2.1,
+      "notes": "Configure Gmail OAuth credentials. Filter for emails with attachments."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [],
+          "string": [
+            {
+              "value1": "={{ $json.payload.mimeType }}",
+              "operation": "contains",
+              "value2": "multipart"
+            }
+          ]
+        }
+      },
+      "name": "Has Attachments?",
+      "type": "n8n-nodes-base.if",
+      "position": [650, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "url": "http://app:3000/api/intake/upload",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "jobId",
+              "value": "={{ $env.DEFAULT_JOB_ID }}"
+            },
+            {
+              "name": "companyId",
+              "value": "={{ $env.DEFAULT_COMPANY_ID }}"
+            },
+            {
+              "name": "email",
+              "value": "={{ $json.payload.headers.find(h => h.name === 'From').value }}"
+            },
+            {
+              "name": "sourceEmail",
+              "value": "={{ $json.snippet }}"
+            },
+            {
+              "name": "appliedVia",
+              "value": "email"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Upload to Qura Recruit",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [850, 200],
+      "typeVersion": 4.2,
+      "notes": "Sends CV attachment to Qura Recruit intake API"
+    },
+    {
+      "parameters": {
+        "url": "http://app:3000/api/intake/log",
+        "method": "POST",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "={{ $json.payload.headers.find(h => h.name === 'From').value }}"
+            },
+            {
+              "name": "reason",
+              "value": "No attachment found"
+            }
+          ]
+        }
+      },
+      "name": "Log Skipped Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [850, 400],
+      "typeVersion": 4.2
+    }
+  ],
+  "connections": {
+    "Check Every 5 Minutes": {
+      "main": [
+        [{ "node": "Get Gmail Messages", "type": "main", "index": 0 }]
+      ]
+    },
+    "Get Gmail Messages": {
+      "main": [
+        [{ "node": "Has Attachments?", "type": "main", "index": 0 }]
+      ]
+    },
+    "Has Attachments?": {
+      "main": [
+        [{ "node": "Upload to Qura Recruit", "type": "main", "index": 0 }],
+        [{ "node": "Log Skipped Email", "type": "main", "index": 0 }]
+      ]
+    }
+  }
+}
